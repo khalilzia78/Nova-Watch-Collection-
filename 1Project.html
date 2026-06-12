@@ -1,0 +1,810 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Luxury Watch Store</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">  
+    <style>  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+            font-family: 'Arial', sans-serif;  
+            scroll-behavior: smooth;  
+        }  body {  
+        background: #f5f5f5;  
+        color: #333;  
+    }  
+
+    /* Marquee */  
+    .marquee-container {  
+        background: #d62828;  
+        color: white;  
+        padding: 10px 0;  
+        position: relative;  
+        z-index: 1001;  
+    }  
+
+    .marquee-text {  
+        font-size: 18px;  
+        font-weight: bold;  
+    }  
+
+    .marquee-text i {  
+        margin: 0 10px;  
+    }  
+
+    /* Navbar */  
+    header {  
+        background: #111;  
+        padding: 15px 8%;  
+        position: sticky;  
+        top: 0;  
+        z-index: 1000;  
+    }  
+
+    nav {  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+    }  
+
+    .logo {  
+        color: gold;  
+        font-size: 28px;  
+        font-weight: bold;  
+    }  
+
+    nav ul {  
+        display: flex;  
+        list-style: none;  
+    }  
+
+    nav ul li {  
+        margin-left: 20px;  
+    }  
+
+    nav ul li a {  
+        color: white;  
+        text-decoration: none;  
+        transition: color 0.3s;  
+    }  
+
+    nav ul li a:hover {  
+        color: gold;  
+    }  
+
+    .cart {  
+        color: gold;  
+        font-weight: bold;  
+    }  
+
+    /* Hero Section */  
+    .hero {  
+        height: 100vh;  
+        background: linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),  
+            url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1400&q=80');  
+        background-size: cover;  
+        background-position: center;  
+        display: flex;  
+        justify-content: center;  
+        align-items: center;  
+        text-align: center;  
+    }  
+
+    .hero-content h1 {  
+        color: white;  
+        font-size: 60px;  
+        margin-bottom: 15px;  
+    }  
+
+    .hero-content p {  
+        color: white;  
+        font-size: 20px;  
+        margin-bottom: 20px;  
+    }  
+
+    .btn {  
+        display: inline-block;  
+        background: gold;  
+        color: black;  
+        padding: 12px 25px;  
+        text-decoration: none;  
+        border-radius: 30px;  
+        font-weight: bold;  
+        transition: all 0.3s;  
+    }  
+
+    .btn:hover {  
+        background: #e6b800;  
+        transform: scale(1.05);  
+    }  
+
+    /* Section Title */  
+    .section-title {  
+        text-align: center;  
+        font-size: 40px;  
+        margin: 50px 0 30px;  
+        color: #333;  
+    }  
+
+    /* Categories */  
+    .categories {  
+        display: flex;  
+        justify-content: center;  
+        flex-wrap: wrap;  
+        gap: 15px;  
+        margin-bottom: 40px;  
+        padding: 0 20px;  
+    }  
+
+    .category-btn {  
+        background: white;  
+        border: 2px solid #ddd;  
+        padding: 10px 20px;  
+        border-radius: 30px;  
+        cursor: pointer;  
+        transition: all 0.3s;  
+        font-weight: 500;  
+    }  
+
+    .category-btn:hover, .category-btn.active {  
+        background: #111;  
+        color: white;  
+        border-color: #111;  
+    }  
+
+    /* Products */  
+    .product-container {  
+        display: flex;  
+        flex-wrap: wrap;  
+        justify-content: center;  
+        gap: 25px;  
+        padding: 20px;  
+    }  
+
+    .card {  
+        width: 300px;  
+        background: white;  
+        border-radius: 15px;  
+        overflow: hidden;  
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);  
+        transition: 0.3s;  
+    }  
+
+    .card:hover {  
+        transform: translateY(-10px);  
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);  
+    }  
+
+    .card img {  
+        width: 100%;  
+        height: 250px;  
+        object-fit: cover;  
+    }  
+
+    .card-content {  
+        padding: 20px;  
+        text-align: center;  
+    }  
+
+    .card-content h3 {  
+        margin-bottom: 10px;  
+        font-size: 18px;  
+    }  
+
+    .card-content .description {  
+        font-size: 14px;  
+        color: #666;  
+        margin-bottom: 10px;  
+        line-height: 1.4;  
+    }  
+
+    .price {  
+        color: #d62828;  
+        font-size: 22px;  
+        font-weight: bold;  
+        margin-bottom: 15px;  
+    }  
+
+    .original-price {  
+        text-decoration: line-through;  
+        color: #999;  
+        margin-right: 10px;  
+        font-size: 16px;  
+    }  
+
+    .discount-badge {  
+        position: absolute;  
+        top: 15px;  
+        right: 15px;  
+        background: #d62828;  
+        color: white;  
+        padding: 5px 10px;  
+        border-radius: 20px;  
+        font-size: 14px;  
+        font-weight: bold;  
+    }  
+
+    .card-image-container {  
+        position: relative;  
+    }  
+
+    .card button {  
+        background: #111;  
+        color: white;  
+        border: none;  
+        padding: 12px 20px;  
+        border-radius: 25px;  
+        cursor: pointer;  
+        transition: all 0.3s;  
+    }  
+
+    .card button:hover {  
+        background: gold;  
+        color: black;  
+    }  
+
+    /* About */  
+    .about {  
+        background: white;  
+        padding: 20px 10%;  
+    }  
+
+    .about-content {  
+        max-width: 1000px;  
+        margin: 0 auto;  
+    }  
+
+    .about h2 {  
+        margin-bottom: 30px;  
+        text-align: center;  
+    }  
+
+    .about p {  
+        font-size: 18px;  
+        line-height: 1.8;  
+        margin-bottom: 20px;  
+    }  
+
+    .about-features {  
+        display: grid;  
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  
+        gap: 30px;  
+        margin-top: 40px;  
+    }  
+
+    .about-feature {  
+        text-align: center;  
+        padding: 20px;  
+    }  
+
+    .about-feature i {  
+        font-size: 40px;  
+        color: gold;  
+        margin-bottom: 15px;  
+    }  
+
+    .about-feature h3 {  
+        margin-bottom: 10px;  
+    }  
+
+    .about-feature p {  
+        font-size: 16px;  
+        color: #666;  
+    }  
+
+    /* Contact */  
+    .contact {  
+        padding: 70px 10%;  
+    }  
+
+    .contact form {  
+        max-width: 600px;  
+        margin: auto;  
+    }  
+
+    .contact input,  
+    .contact textarea {  
+        width: 100%;  
+        padding: 15px;  
+        margin: 10px 0;  
+        border: 1px solid #ccc;  
+        border-radius: 8px;  
+        font-size: 16px;  
+    }  
+
+    .contact button {  
+        width: 100%;  
+        padding: 15px;  
+        border: none;  
+        background: #111;  
+        color: white;  
+        cursor: pointer;  
+        font-size: 16px;  
+        transition: all 0.3s;  
+    }  
+
+    .contact button:hover {  
+        background: gold;  
+        color: black;  
+    }  
+
+    /* Footer */  
+    footer {  
+        background: #111;  
+        color: white;  
+        text-align: center;  
+        padding: 20px;  
+    }  
+
+    .footer-content {  
+        display: flex;  
+        flex-direction: column;  
+        align-items: center;  
+    }  
+
+    .social-icons {  
+        margin-bottom: 20px;  
+    }  
+
+    .social-icons a {  
+        color: white;  
+        font-size: 24px;  
+        margin: 0 10px;  
+        transition: color 0.3s;  
+    }  
+
+    .social-icons a:hover {  
+        color: gold;  
+    }  
+
+    /* Responsive Design */  
+    @media (max-width: 992px) {  
+        .card {  
+            width: calc(50% - 15px);  
+        }  
+    }  
+
+    @media (max-width: 768px) {  
+        nav {  
+            flex-direction: column;  
+        }  
+
+        nav ul {  
+            margin-top: 15px;  
+            flex-wrap: wrap;  
+            justify-content: center;  
+        }  
+
+        nav ul li {  
+            margin: 5px 10px;  
+        }  
+
+        .hero-content h1 {  
+            font-size: 40px;  
+        }  
+
+        .section-title {  
+            font-size: 32px;  
+        }  
+
+        .card {  
+            width: 100%;  
+        }  
+
+        .about-features {  
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));  
+        }  
+    }  
+
+    @media (max-width: 480px) {  
+        .hero-content h1 {  
+            font-size: 32px;  
+        }  
+
+        .hero-content p {  
+            font-size: 16px;  
+        }  
+
+        .btn {  
+            padding: 10px 20px;  
+        }  
+
+        .marquee-text {  
+            font-size: 14px;  
+        }  
+    }  
+
+    /* Animation for cards appearing */  
+    .card {  
+        opacity: 0;  
+        transform: translateY(20px);  
+        animation: fadeIn 0.5s forwards;  
+    }  
+
+    @keyframes fadeIn {  
+        to {  
+            opacity: 1;  
+            transform: translateY(0);  
+        }  
+    }  
+</style>
+
+</head>  
+<body>  
+    <div class="marquee-container">  
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            <span class="marquee-text"><i class="fas fa-percentage"></i> 50% OFF ON SELECTED LUXURY WATCHES <i class="fas fa-clock"></i> LIMITED TIME OFFER <i class="fas fa-gem"></i> PREMIUM COLLECTION <i class="fas fa-tag"></i> HUGE DISCOUNTS <i class="fas fa-percentage"></i> 50% OFF ON SELECTED LUXURY WATCHES <i class="fas fa-clock"></i> LIMITED TIME OFFER <i class="fas fa-gem"></i> PREMIUM COLLECTION <i class="fas fa-tag"></i> HUGE DISCOUNTS</span>
+        </marquee>
+    </div>  <header>  
+    <nav>  
+        <div class="logo">Nova Watch Store</div>  
+        <ul>  
+            <li><a href="#home">Home</a></li>  
+            <li><a href="#products">Watches</a></li>  
+            <li><a href="#about">About</a></li>  
+            <li><a href="#contact">Contact</a></li>  
+            <li class="cart"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></li>  
+        </ul>  
+    </nav>  
+</header>  
+
+<section class="hero" id="home">  
+    <div class="hero-content">  
+        <h1>Luxury Watch Collection</h1>  
+        <p>Premium Watches for Every Style</p>  
+        <a href="#products" class="btn">Explore Collection</a>  
+    </div>  
+</section>  
+
+<h2 class="section-title" id="products">Featured Watches</h2>  
+
+<div class="categories">  
+    <button class="category-btn active" onclick="filterProducts('all')">All</button>  
+    <button class="category-btn" onclick="filterProducts('luxury')">Luxury</button>  
+    <button class="category-btn" onclick="filterProducts('sport')">Sport</button>  
+    <button class="category-btn" onclick="filterProducts('classic')">Classic</button>  
+    <button class="category-btn" onclick="filterProducts('smart')">Smart</button>  
+    <button class="category-btn" onclick="filterProducts('casual')">Casual</button>  
+</div>  
+
+<div class="product-container" id="productContainer">  
+    <div class="card" data-category="luxury" style="animation-delay: 0.1s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800" alt="Rolex Submariner">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Rolex Submariner</h3>  
+            <p class="description">Premium luxury diving watch with waterproof feature and precise automatic movement.</p>  
+            <p class="price"><span class="original-price">32000 PKR</span> 16000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="luxury" style="animation-delay: 0.2s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800" alt="Luxury Gold Watch">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Luxury Gold Watch</h3>  
+            <p class="description">Elegant gold timepiece with genuine leather strap and sapphire crystal glass.</p>  
+            <p class="price"><span class="original-price">22000 PKR</span> 11000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="classic" style="animation-delay: 0.3s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=800" alt="Silver Classic">  
+        </div>  
+        <div class="card-content">  
+            <h3>Silver Classic</h3>  
+            <p class="description">Timeless silver design with stainless steel bracelet and date display function.</p>  
+            <p class="price">7799 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="smart" style="animation-delay: 0.4s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" alt="Smart Watch Pro">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Smart Watch Pro</h3>  
+            <p class="description">Advanced smartwatch with health tracking, GPS, and customizable watch faces.</p>  
+            <p class="price"><span class="original-price">11998 PKR</span> 5999 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="sport" style="animation-delay: 0.5s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=800" alt="Black Edition">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Black Edition Sport</h3>  
+            <p class="description">Rugged sport watch with shock resistance, stopwatch, and water resistance.</p>  
+            <p class="price"><span class="original-price">8000 PKR</span> 4000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="luxury" style="animation-delay: 0.6s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1617043786394-f977fa12eddf?w=800" alt="Diamond Premium">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Diamond Premium</h3>  
+            <p class="description">Exquisite timepiece with diamond-studded bezel and genuine alligator strap.</p>  
+            <p class="price"><span class="original-price">5000 PKR</span> 2500 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="casual" style="animation-delay: 0.7s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800" alt="Casual Brown">  
+        </div>  
+        <div class="card-content">  
+            <h3>Casual Brown</h3>  
+            <p class="description">Everyday casual watch with brown leather strap and minimalistic design.</p>  
+            <p class="price">4500 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="sport" style="animation-delay: 0.8s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800" alt="Diving Watch">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Professional Diving Watch</h3>  
+            <p class="description">High-performance diving watch with 300m water resistance and luminous dial.</p>  
+            <p class="price"><span class="original-price">14000 PKR</span> 7000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="classic" style="animation-delay: 0.9s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=800" alt="Vintage Classic">  
+        </div>  
+        <div class="card-content">  
+            <h3>Vintage Classic</h3>  
+            <p class="description">Retro-inspired timepiece with Roman numeral dial and genuine leather strap.</p>  
+            <p class="price">6500 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="smart" style="animation-delay: 1.0s">  
+        <div class="card-image-container">  
+        <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=600" alt="FitPro X9 Smart Watch">
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>FitPro X9 Smart Watch</h3>  
+            <p class="description">Advanced fitness tracker with heart rate monitor, sleep analysis, and GPS.</p>  
+            <p class="price"><span class="original-price">12000 PKR</span> 6000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="luxury" style="animation-delay: 1.1s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=800" alt="Rose Gold Luxury">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Rose Gold Luxury</h3>  
+            <p class="description">Elegant rose gold timepiece with mother-of-pearl dial and Swiss movement.</p>  
+            <p class="price"><span class="original-price">28000 PKR</span> 14000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="casual" style="animation-delay: 1.2s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=800" alt="Navy Casual">  
+        </div>  
+        <div class="card-content">  
+            <h3>Navy Casual</h3>  
+            <p class="description">Stylish navy blue watch with fabric strap and simple, clean dial design.</p>  
+            <p class="price">3800 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="sport" style="animation-delay: 1.3s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=800" alt="Racing Chronograph">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Racing Chronograph</h3>  
+            <p class="description">High-precision chronograph with tachymeter bezel and stopwatch function.</p>  
+            <p class="price"><span class="original-price">16000 PKR</span> 8000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="classic" style="animation-delay: 1.4s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=800" alt="Moonphase Classic">  
+        </div>  
+        <div class="card-content">  
+            <h3>Moonphase Classic</h3>  
+            <p class="description">Sophisticated watch with moonphase complication and exhibition case back.</p>  
+            <p class="price">12500 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+
+    <div class="card" data-category="smart" style="animation-delay: 1.5s">  
+        <div class="card-image-container">  
+            <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800" alt="Premium Smart Watch">  
+            <div class="discount-badge">50% OFF</div>  
+        </div>  
+        <div class="card-content">  
+            <h3>Premium Smart Watch</h3>  
+            <p class="description">Top-tier smartwatch with AMOLED display, health suite, and premium build quality.</p>  
+            <p class="price"><span class="original-price">20000 PKR</span> 10000 PKR</p>  
+            <button onclick="addToCart()">Add To Cart</button>  
+        </div>  
+    </div>  
+</div>  
+
+<section class="about" id="about">  
+    <div class="about-content">  
+        <h2 class="section-title">About Us</h2>  
+        <p>  
+            Welcome to Nova Watch Store, your premier destination for luxury timepieces since 2010. With over a decade of experience in the watch industry, we have established ourselves as a trusted retailer of both classic and contemporary watches.  
+        </p>  
+      
+      <div class="about-features">  
+            <div class="about-feature">  
+                <i class="fas fa-certificate"></i>  
+                <h3>Certified Authentic</h3>  
+                <p>All our watches are 100% genuine with manufacturer warranties</p>  
+            </div>  
+            <div class="about-feature">  
+                <i class="fas fa-shipping-fast"></i>  
+                <h3>Fast Delivery</h3>  
+                <p>Secure and insured shipping across Pakistan within 2-3 business days</p>  
+            </div>  
+            <div class="about-feature">  
+                <i class="fas fa-tools"></i>  
+                <h3>Expert Service</h3>  
+                <p>Professional maintenance and repair services by certified technicians</p>  
+            </div>  
+            <div class="about-feature">  
+                <i class="fas fa-undo-alt"></i>  
+                <h3>Easy Returns</h3>  
+                <p>7-day hassle-free return policy for your peace of mind</p>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<section class="contact" id="contact">  
+    <h2 class="section-title">Contact Us</h2>  
+    <form onsubmit="sendMessage(event)">  
+        <input type="text" placeholder="Your Name" required>  
+        <input type="email" placeholder="Your Email" required>  
+        <input type="tel" placeholder="Your Phone Number">  
+        <textarea rows="5" placeholder="Your Message" required></textarea>  
+        <button type="submit">Send Message</button>  
+    </form>  
+</section>  
+
+<footer>  
+    <div class="footer-content">  
+        <div class="social-icons">  
+            <a href="https://www.facebook.com/share/1BCDYX6mDE/"><i class="fab fa-facebook"></i></a>  
+            <a href="https://www.snapchat.com/add/ziakhalil78?share_id=ZTc7oQi932c&locale=en-GB"><i class="fab fa-snapchat"></i></a>  
+            <a href="https://wa.me/03161030920"><i class="fab fa-whatsapp"></i></a>  
+        </div>  
+        <p>© 2026 Luxury Watch Store </p>  
+    </div>  
+</footer>  
+
+<script>  
+    let cart = 0;  
+
+    function addToCart() {  
+        cart++;  
+        document.getElementById("cartCount").innerText = cart;  
+          
+        // Create a notification element  
+        const notification = document.createElement('div');  
+        notification.textContent = 'Watch added to cart!';  
+        notification.style.position = 'fixed';  
+        notification.style.bottom = '20px';  
+        notification.style.right = '20px';  
+        notification.style.backgroundColor = '#111';  
+        notification.style.color = 'gold';  
+        notification.style.padding = '15px 25px';  
+        notification.style.borderRadius = '5px';  
+        notification.style.zIndex = '2000';  
+        notification.style.transition = 'opacity 0.5s';  
+        notification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';  
+          
+        document.body.appendChild(notification);  
+          
+        // Remove the notification after 2 seconds  
+        setTimeout(() => {  
+            notification.style.opacity = '0';  
+            setTimeout(() => {  
+                document.body.removeChild(notification);  
+            }, 500);  
+        }, 2000);  
+    }  
+
+    function sendMessage(e) {  
+        e.preventDefault();  
+          
+        // Create a notification element  
+        const notification = document.createElement('div');  
+        notification.textContent = 'Message sent successfully!';  
+        notification.style.position = 'fixed';  
+        notification.style.bottom = '20px';  
+        notification.style.right = '20px';  
+        notification.style.backgroundColor = '#111';  
+        notification.style.color = 'gold';  
+        notification.style.padding = '15px 25px';  
+        notification.style.borderRadius = '5px';  
+        notification.style.zIndex = '2000';  
+        notification.style.transition = 'opacity 0.5s';  
+        notification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';  
+          
+        document.body.appendChild(notification);  
+          
+        // Remove the notification after 2 seconds  
+        setTimeout(() => {  
+            notification.style.opacity = '0';  
+            setTimeout(() => {  
+                document.body.removeChild(notification);  
+            }, 500);  
+        }, 2000);  
+          
+        e.target.reset();  
+    }  
+
+    function filterProducts(category) {  
+        // Update active button  
+        document.querySelectorAll('.category-btn').forEach(btn => {  
+            btn.classList.remove('active');  
+        });  
+        event.target.classList.add('active');  
+          
+        // Filter products  
+        const cards = document.querySelectorAll('.card');  
+        cards.forEach(card => {  
+            if (category === 'all' || card.getAttribute('data-category') === category) {  
+                card.style.display = 'block';  
+            } else {  
+                card.style.display = 'none';  
+            }  
+        });  
+    }  
+
+    // Smooth scroll for navigation links  
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {  
+        anchor.addEventListener('click', function (e) {  
+            e.preventDefault();  
+            document.querySelector(this.getAttribute('href')).scrollIntoView({  
+                behavior: 'smooth'  
+            });  
+        });  
+    });  
+</script>
+
+</body>  
+</html>
